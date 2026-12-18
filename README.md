@@ -32,8 +32,8 @@ quando o hardware local não comportar.
 
 - [x] VM Ubuntu Server criada, atualizada e acessível por SSH
 - [x] Snapshot da base limpa
-- [ ] Docker e kind instalados na VM
-- [ ] Primeiro cluster local no ar, com `kubectl` configurado
+- [x] Docker e kind instalados na VM
+- [x] Primeiro cluster local no ar, com `kubectl` configurado
 - [ ] Primeira aplicação com Deployment, Service e Ingress
 - [ ] Observabilidade: métricas, logs e dashboards
 - [ ] Casos de troubleshooting documentados
