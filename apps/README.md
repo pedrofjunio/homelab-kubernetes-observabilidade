@@ -20,6 +20,12 @@ aplicado, e o Service foi exposto com `kubectl expose`.
   404 do backend padrão; segundos depois, com a regra propagada, respondeu
   200.
 
+Acesso pelo navegador do Windows, validado em 18/12/2026: regra NAT do
+VirtualBox `http` (hospedeiro `127.0.0.1:8080` para convidado
+`10.0.2.15:80`), entrada `127.0.0.1 homelab.local` no arquivo `hosts` do
+Windows e abertura de `http://homelab.local:8080`, exibindo a página padrão
+do nginx.
+
 Manifestos versionados em [`nginx/`](nginx/): `namespace.yaml`,
 `deployment.yaml`, `service.yaml` e `ingress.yaml`.
 
