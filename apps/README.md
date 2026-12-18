@@ -11,18 +11,29 @@ aplicado, e o Service foi exposto com `kubectl expose`.
 - Namespace: `homelab`
 - Imagem: `nginx:stable`
 - Service: ClusterIP na porta 80
-- Validação: rollout concluído, pod `1/1 Running` e
+- Ingress: controller ingress-nginx, host `homelab.local`
+- Validação: rollout concluído, pod `1/1 Running`,
   `curl -I http://127.0.0.1:8080` via `port-forward` respondendo
-  `HTTP/1.1 200 OK` (nginx/1.30.9)
+  `HTTP/1.1 200 OK` (nginx/1.30.9) e, depois do Ingress,
+  `curl -I -H "Host: homelab.local" http://127.0.0.1/` também com 200,
+  sem `port-forward`. O primeiro curl logo após criar o Ingress retornou
+  404 do backend padrão; segundos depois, com a regra propagada, respondeu
+  200.
 
 Manifestos versionados em [`nginx/`](nginx/): `namespace.yaml`,
-`deployment.yaml` e `service.yaml`.
+`deployment.yaml`, `service.yaml` e `ingress.yaml`.
+
+O controller é instalado com o manifesto oficial para kind:
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
+kubectl wait --namespace ingress-nginx --for=condition=ready pod --selector=app.kubernetes.io/component=controller --timeout=180s
+```
 
 ### Recriar
 
 ```bash
 kubectl apply -f apps/nginx/
 kubectl rollout status deployment/nginx -n homelab
-kubectl port-forward -n homelab svc/nginx 8080:80
-curl -I http://127.0.0.1:8080
+curl -I -H "Host: homelab.local" http://127.0.0.1/
 ```

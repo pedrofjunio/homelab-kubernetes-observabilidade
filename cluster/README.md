@@ -12,6 +12,8 @@ Configuração e instalação do cluster Kubernetes do homelab.
   [`kind-config.yaml`](kind-config.yaml): um nó control-plane
   (`homelab-control-plane`), Kubernetes v1.37.0, status `Ready`,
   label `ingress-ready=true` e portas 80/443 mapeadas para a VM.
+- Controller ingress-nginx instalado e validado com a aplicação nginx
+  respondendo pelo host `homelab.local` na porta 80 da VM.
 
 ## Recriar o cluster
 

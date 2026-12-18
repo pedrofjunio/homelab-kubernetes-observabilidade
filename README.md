@@ -34,7 +34,7 @@ quando o hardware local não comportar.
 - [x] Snapshot da base limpa
 - [x] Docker e kind instalados na VM
 - [x] Primeiro cluster local no ar, com `kubectl` configurado
-- [x] Primeira aplicação com Deployment e Service (Ingress é o próximo passo)
+- [x] Primeira aplicação com Deployment, Service e Ingress
 - [ ] Observabilidade: métricas, logs e dashboards
 - [ ] Casos de troubleshooting documentados
 - [ ] Cenários CKA: kubeadm, upgrade, backup/restore de etcd e manutenção de nós
