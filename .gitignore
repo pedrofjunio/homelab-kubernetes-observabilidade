@@ -1,0 +1,16 @@
+# Credenciais e segredos locais
+.env
+*.key
+*.pem
+kubeconfig
+*.kubeconfig
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporários
+*.log
+*.tmp
