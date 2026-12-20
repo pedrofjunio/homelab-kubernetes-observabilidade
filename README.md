@@ -16,7 +16,7 @@ foram resolvidos.
 | Virtualização | Oracle VirtualBox |
 | VM | `homelab-k8s-01` |
 | Sistema | Ubuntu Server 26.04.1 LTS |
-| CPU / RAM | 2 vCPU / 3 GB |
+| CPU / RAM | 2 vCPU / 4 GB |
 | Disco | 30 GB (raiz LVM expandida para 28 GB) |
 | Rede | NAT, com DHCP e redirecionamento SSH `127.0.0.1:2222 -> 22` |
 | Acesso | SSH a partir do host |
@@ -37,7 +37,8 @@ quando o hardware local não comportar.
 - [x] Primeira aplicação com Deployment, Service e Ingress
 - [ ] Observabilidade: métricas, logs e dashboards
   - [x] metrics-server com `kubectl top` validado
-- [ ] Casos de troubleshooting documentados
+  - [x] Prometheus e Grafana com dashboards do cluster
+- [x] Casos de troubleshooting documentados
 - [ ] Cenários CKA: kubeadm, upgrade, backup/restore de etcd e manutenção de nós
 
 ## Estrutura do repositório
