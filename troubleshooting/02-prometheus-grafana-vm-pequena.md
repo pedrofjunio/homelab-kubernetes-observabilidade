@@ -81,9 +81,11 @@ o cluster via Prometheus.
 
 ## Pendências conscientes
 
-- Os patches foram manuais (`kubectl patch`). Antes de um
-  `helm upgrade`, registrar probes, variáveis e resources no arquivo
-  de valores local, senão o upgrade apaga os ajustes.
+- Os patches foram manuais (`kubectl patch`) e depois registrados no
+  arquivo de valores local, validados com `helm template`:
+  `grafana.livenessProbe: null` remove a probe do render (`{}` não
+  remove, porque o Helm mescla com o padrão do subchart), junto de
+  readiness, variáveis GF, resources e `maxUnavailable: 1`.
 - A release continua `failed` no Helm. Reconciliar (upgrade ou
   limpeza) é um passo planejado, não emergencial, porque a pilha
   está funcionando.

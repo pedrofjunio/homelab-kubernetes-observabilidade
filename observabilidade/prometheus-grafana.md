@@ -102,12 +102,17 @@ Resumo do estado final do container `grafana`:
   de 512Mi (o limit original de 256Mi era apertado demais).
 
 > Atenção: esses ajustes foram aplicados com `kubectl patch` no
-> Deployment. Antes de qualquer `helm upgrade`, eles precisam ser
-> registrados no arquivo de valores local, senão o upgrade os apaga e
-> o Grafana volta a cair. A release também ficou marcada como
-> `failed` no Helm (a falha foi na criação dos CRDs, mas os workloads
-> subiram); reconciliar a release é um passo consciente, sem derrubar
-> a pilha que está funcionando.
+> Deployment e depois registrados no arquivo de valores local
+> (`grafana.deploymentStrategy`, `grafana.livenessProbe: null`,
+> `grafana.readinessProbe`, `grafana.env` e `grafana.resources`),
+> validados com `helm template` em 20/12/2026: o render mostra as
+> variáveis GF, a readiness com `failureThreshold: 60`, o
+> `maxUnavailable: 1` e nenhuma liveness probe no container do
+> Grafana. Detalhe: `livenessProbe: {}` não remove a probe, porque o
+> Helm mescla com o padrão do subchart; `null` remove. A release
+> também ficou marcada como `failed` no Helm (a falha foi na criação
+> dos CRDs, mas os workloads subiram); reconciliar a release é um
+> passo consciente, sem derrubar a pilha que está funcionando.
 
 ## Validação
 
